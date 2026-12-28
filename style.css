@@ -1,0 +1,92 @@
+:root {
+  --ink: #242139;
+  --orange: #e85a17;
+  --mint: #61f3c7;
+  font: 16px/1.5 "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background: #fff7e6 radial-gradient(#ebdfc9 1px, transparent 1.3px) 0 0 / 20px 20px;
+}
+* { box-sizing: border-box }
+body, h1, h2, p, ul { margin: 0 }
+main { width: min(1120px, 100%); margin: auto; padding: clamp(24px, 6vh, 76px) 28px 32px }
+header, .art, .play, li { display: flex; align-items: center }
+header { justify-content: center; gap: 6px; margin-bottom: 36px }
+header img { mix-blend-mode: multiply; transform: scale(1.33); width: clamp(80px, 11vw, 128px); height: auto }
+h1 { font-size: clamp(42px, 6.2vw, 72px); letter-spacing: -.035em; line-height: 1.1; font-weight: 800 }
+h1 span { color: var(--orange) }
+nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px }
+.game {
+  --accent: #ff823f;
+  display: flex; flex-direction: column; border: 2px solid var(--ink); border-radius: 26px;
+  overflow: hidden; background: white; color: inherit; text-decoration: none;
+  box-shadow: 5px 6px var(--ink); transition: transform .18s, box-shadow .18s;
+}
+.people { --accent: #ffce52 }
+.spy { --accent: var(--mint); background: #101b2a; color: #f3f6ff }
+.art {
+  position: relative; justify-content: center; height: 190px; overflow: hidden;
+  border-bottom: 2px solid var(--ink); background: #ffe3b3;
+}
+.art img { width: 168px; height: auto; position: relative }
+.words img { transform: rotate(-7deg) }
+.people .art { background: #c7edff }
+.people img { border-radius: 50%; width: 138px; border: 2px solid var(--ink); box-shadow: 3px 4px var(--ink); transform: rotate(6deg) }
+.spark, .art b { position: absolute; left: 12%; top: 24%; transform: rotate(-15deg) }
+.spark { height: 36px; width: 36px; fill: white; stroke: var(--ink); stroke-width: 1.6 }
+.spark:last-child, .art b:last-child { left: auto; top: auto; right: 12%; bottom: 24%; transform: rotate(15deg) scale(.72) }
+.art b { font-size: 46px; line-height: 1; color: #478bb5; font-weight: 800 }
+.spy .art {
+  background: radial-gradient(circle, #164442, transparent 70%),
+    linear-gradient(#61f3c70f 1px,transparent 1px) center / 28px 28px,
+    linear-gradient(90deg,#61f3c70f 1px,transparent 1px) center / 28px 28px, #080f18;
+  border-color: #2a394b;
+}
+.spy .art::before {
+  content: ""; position: absolute; width: 148px; aspect-ratio: 1; border-radius: 50%;
+  border: 1px solid #61f3c779; background: conic-gradient(from 25deg, #61f3c73d,transparent 80deg);
+  box-shadow: 0 0 0 13px #61f3c709,0 0 0 14px #61f3c728,0 0 0 34px #61f3c709,0 0 0 35px #61f3c71a;
+}
+.spy img { width: 148px; mix-blend-mode: screen }
+.spy h2 span,.spy li svg { color: var(--mint) }
+.info { padding: 24px; flex: 1; display: flex; flex-direction: column }
+h2 { font-size: clamp(23px, 2.45vw, 29px); line-height: 1.2; letter-spacing: -.02em; font-weight: 800 }
+p { margin: 10px 0 22px; color: #504d64 }
+.spy p { color: #bccbda }
+ul { padding: 0; margin-top: auto; list-style: none }
+li { gap: 9px; font-size: 15px; font-weight: 600 }
+li + li { margin-top: 6px }
+.symbols { position: absolute; width: 0; height: 0 }
+li svg,.play svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.play {
+  justify-content: center; gap: 10px; margin-top: 22px; min-height: 52px; border: 2px solid var(--ink);
+  border-radius: 14px; box-shadow: 0 3px var(--ink); font-size: 19px; font-weight: 700;
+  background: var(--accent); color: var(--ink);
+}
+.spy .play { border-color: #080f18; box-shadow: 0 3px #080f18; color: #062822 }
+footer { margin-top: 36px; text-align: center; color: #625e72; font-weight: 500; font-size: 14px }
+.game:focus-visible { outline: 4px solid #5946cd; outline-offset: 7px }
+@media (hover: hover) {
+  .game:hover { transform: translateY(-5px); box-shadow: 5px 11px var(--ink) }
+}
+.game:active { transform: translateY(3px); box-shadow: 2px 3px var(--ink) }
+@media (prefers-reduced-motion: reduce) { .game { transition: none } }
+@media (max-width: 880px) {
+  main { max-width: 590px; padding: 16px 16px 28px }
+  header { gap: 4px; margin-bottom: 18px }
+  header img { width: clamp(55px, 16vw, 90px) }
+  h1 { font-size: clamp(27px, 7.7vw, 46px) }
+  nav { grid-template-columns: 1fr; gap: 18px }
+  .game { flex-direction: row; border-radius: 20px; box-shadow: 3px 4px var(--ink) }
+  .art { height: auto; width: 26%; border-bottom: none; border-right: 2px solid var(--ink) }
+  .art b, .spark { display: none }
+  .art img { width: 100% }
+  .people img, .spy img, .spy .art::before { width: 78% }
+  .info { padding: 15px; min-width: 0 }
+  h2 { font-size: clamp(19px, 5.3vw, 25px) }
+  p { margin: 6px 0 10px; font-size: 14px; line-height: 1.35 }
+  li { font-size: 13px; gap: 6px }
+  li + li { margin-top: 2px }
+  li svg { width: 16px; height: 16px }
+  .play { min-height: 40px; margin-top: 10px; font-size: 16px; border-radius: 11px }
+  footer { margin-top: 24px; font-size: 13px }
+}

@@ -93,15 +93,27 @@ footer { margin-top: 36px; text-align: center; color: #625e72; font-weight: 500;
 .assoc { --accent: #bdaaff }
 .assoc .art { background: #e9e1ff }
 .assoc img { width: min(78%, 154px); transform: rotate(-6deg) }
+.impostor { --accent: #ff7468 }
+.impostor .art { background: #ffe0dc }
+.impostor img { width: min(85%, 164px); transform: rotate(-5deg) }
 @media (min-width: 881px) {
-  main { width: min(1390px, 100%) }
-  nav { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px }
-  .info { padding: 20px }
-  h2 { font-size: clamp(22px, 2vw, 29px) }
+  main { width: min(1570px, 100%) }
+  nav { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px }
+  .info { padding: clamp(16px, 1.3vw, 21px) }
+  h2 { font-size: clamp(20px, 1.6vw, 25px) }
+  .art { height: 174px }
+  .spark, .art b { left: 6% }
+  .spark:last-child, .art b:last-child { right: 6% }
 }
-@media (min-width: 881px) and (max-width: 1140px) {
-  main { max-width: 950px }
-  nav { grid-template-columns: repeat(2, minmax(0, 1fr)) }
-  .art { height: 156px }
+@media (min-width: 881px) and (max-width: 1299px) {
+  main { max-width: 1120px; padding-top: 20px }
+  header { margin-bottom: 20px }
+  nav { grid-template-columns: repeat(6, minmax(0, 1fr)) }
+  .game { grid-column: span 2 }
+  .game:nth-child(4) { grid-column: 2 / span 2 }
+  .art { height: 136px }
+  .art img { max-height: 124px; width: auto }
+  .people img, .spy img { width: 110px }
+  .spy .art::before { width: 110px }
   .info p { margin-bottom: 12px }
 }
